@@ -1,0 +1,683 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+/* ==================================
+   LUXURY COLOUR PALETTE
+================================== */
+
+:root {
+    --black: #080807;
+    --deep-black: #11100e;
+    --gold: #c6a15b;
+    --bright-gold: #e5c77f;
+    --bronze: #705331;
+    --ivory: #f2ebdd;
+    --soft-ivory: #d8cebc;
+}
+
+/* ==================================
+   GENERAL SETTINGS
+================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--ivory);
+    font-family: 'Montserrat', sans-serif;
+}
+
+.poster {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8, 8, 7, 0.96) 0%,
+            rgba(8, 8, 7, 0.78) 48%,
+            rgba(8, 8, 7, 0.30) 100%
+        ),
+        linear-gradient(
+            0deg,
+            var(--black) 0%,
+            transparent 55%
+        ),
+        url('./images/fashion.jpg')
+        center 30% / cover no-repeat;
+
+    background-attachment: fixed;
+}
+
+/* ==================================
+   ANIMATED GOLDEN LIGHT
+================================== */
+
+/* ANIMATED GOLDEN GLOW */
+
+.gold-glow {
+    position: absolute;
+
+    width: 350px;
+    height: 350px;
+
+    background: radial-gradient(
+        circle,
+        rgba(229, 199, 127, 0.65),
+        rgba(198, 161, 91, 0.2),
+        transparent 70%
+    );
+
+    filter: blur(60px);
+
+    pointer-events: none;
+
+    animation: goldenGlow 9s ease-in-out infinite alternate;
+}
+
+@keyframes goldenGlow {
+    from {
+        transform: translate(0, 0) scale(0.8);
+        opacity: 0.35;
+    }
+
+    to {
+        transform: translate(100px, 70px) scale(1.3);
+        opacity: 0.9;
+    }
+}
+
+.glow-one {
+    top: 15%;
+    right: 5%;
+}
+
+.glow-two {
+    width: 250px;
+    height: 250px;
+
+    top: 65%;
+    right: 45%;
+
+    opacity: 0.12;
+
+    animation-delay: 2s;
+}
+
+@keyframes floatingGlow {
+
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(-100px, 80px);
+    }
+
+}
+
+/* ==================================
+   FLOATING GOLD PARTICLES
+================================== */
+
+.particles {
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(#e5c77f 1px, transparent 1px),
+        radial-gradient(#c6a15b 1px, transparent 1px);
+
+    background-size: 100px 100px, 150px 150px;
+
+    opacity: 0.12;
+
+    animation: particleMovement 25s linear infinite;
+}
+
+@keyframes particleMovement {
+
+    from {
+        background-position: 0 0, 0 0;
+    }
+
+    to {
+        background-position: 100px 200px, -150px 150px;
+    }
+
+}
+
+/* ==================================
+   HEADER
+================================== */
+
+.top-bar {
+    position: relative;
+    z-index: 3;
+
+    padding: 32px 7%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+
+    border-bottom: 1px solid rgba(198, 161, 91, 0.35);
+}
+
+.brand {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 25px;
+    font-weight: 600;
+
+    letter-spacing: 4px;
+
+    color: var(--ivory);
+
+    text-decoration: none;
+}
+
+.brand span {
+    color: var(--bright-gold);
+}
+
+.top-bar nav {
+    display: flex;
+    gap: 30px;
+}
+
+.top-bar nav a {
+    text-decoration: none;
+
+    color: var(--soft-ivory);
+
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    transition: 0.3s;
+}
+
+.top-bar nav a:hover {
+    color: var(--bright-gold);
+}
+
+.edition {
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+    color: var(--gold);
+}
+
+/* ==================================
+   HERO SECTION
+================================== */
+
+.hero {
+    position: relative;
+    z-index: 2;
+
+    min-height: 680px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 80px 10%;
+}
+
+.content {
+    max-width: 650px;
+
+    animation: revealContent 1.2s ease both;
+}
+
+@keyframes revealContent {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+.eyebrow {
+    font-size: 11px;
+
+    letter-spacing: 6px;
+
+    color: var(--bright-gold);
+
+    margin-bottom: 28px;
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: clamp(55px, 8vw, 110px);
+
+    font-weight: 500;
+
+    line-height: 0.95;
+
+    color: var(--ivory);
+}
+
+h1 span {
+    color: var(--bright-gold);
+
+    font-style: italic;
+
+    text-shadow: 0 5px 30px rgba(198, 161, 91, 0.2);
+}
+
+.intro {
+    margin-top: 30px;
+
+    max-width: 390px;
+
+    font-size: 13px;
+
+    line-height: 2;
+
+    color: var(--soft-ivory);
+}
+
+/* ==================================
+   INTERACTIVE QUESTIONS
+================================== */
+
+.questions {
+    margin-top: 45px;
+
+    padding-left: 22px;
+
+    border-left: 2px solid var(--gold);
+}
+
+.question-label {
+    font-size: 9px;
+
+    letter-spacing: 4px;
+
+    color: var(--bright-gold);
+
+    margin-bottom: 13px;
+}
+
+.questions h2 {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 29px;
+
+    font-weight: 400;
+
+    line-height: 1.35;
+
+    max-width: 460px;
+
+    color: var(--ivory);
+
+    transition: opacity 0.3s ease;
+}
+
+#nextQuestion {
+    margin-top: 18px;
+
+    padding: 10px 0;
+
+    background: transparent;
+
+    border: none;
+
+    color: var(--bright-gold);
+
+    font-family: 'Montserrat', sans-serif;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+#nextQuestion span {
+    margin-left: 8px;
+}
+
+#nextQuestion:hover {
+    color: white;
+
+    letter-spacing: 3px;
+}
+
+/* ==================================
+   MAIN BUTTON
+================================== */
+
+.collection-btn {
+    display: inline-block;
+
+    margin-top: 38px;
+
+    padding: 18px 28px;
+
+    background: linear-gradient(
+        135deg,
+        var(--bright-gold),
+        var(--gold),
+        var(--bronze)
+    );
+
+    border: 1px solid var(--bright-gold);
+
+    color: var(--black);
+
+    text-decoration: none;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    letter-spacing: 2px;
+
+    transition: 0.4s;
+}
+
+.collection-btn span {
+    margin-left: 12px;
+}
+
+.collection-btn:hover {
+    transform: translateY(-5px);
+
+    box-shadow: 0 12px 35px rgba(198, 161, 91, 0.35);
+}
+
+/* ==================================
+   SIDE CAPTION
+================================== */
+
+.side-caption {
+    position: absolute;
+
+    right: 4%;
+    bottom: 50%;
+
+    transform: rotate(90deg) translateX(50%);
+
+    transform-origin: right center;
+
+    display: flex;
+    gap: 35px;
+
+    color: var(--bright-gold);
+
+    font-size: 8px;
+
+    letter-spacing: 3px;
+}
+
+/* ==================================
+   COLLECTION SECTION
+================================== */
+
+/* LUXURY GLASSMORPHISM COLLECTION PANEL */
+
+.collection {
+    position: relative;
+    z-index: 2;
+
+    text-align: center;
+
+    padding: 110px 30px;
+
+    margin: 45px 6%;
+
+    background: rgba(242, 235, 221, 0.07);
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    border: 1px solid rgba(229, 199, 127, 0.35);
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 15px 50px rgba(0, 0, 0, 0.35),
+        inset 0 1px 2px rgba(242, 235, 221, 0.15);
+}
+.section-label {
+    color: var(--bright-gold);
+
+    font-size: 10px;
+
+    letter-spacing: 5px;
+}
+
+.collection h2 {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: clamp(38px, 5vw, 65px);
+
+    font-weight: 400;
+
+    line-height: 1.1;
+
+    margin: 30px auto;
+
+    color: var(--ivory);
+}
+
+.collection-description {
+    max-width: 520px;
+
+    margin: auto;
+
+    font-size: 12px;
+
+    line-height: 2;
+
+    color: var(--soft-ivory);
+}
+
+.collection-line {
+    width: 90px;
+
+    height: 1px;
+
+    background: var(--gold);
+
+    margin: 45px auto;
+}
+
+.collection-bottom {
+    color: var(--gold);
+
+    font-size: 9px;
+
+    letter-spacing: 4px;
+}
+
+/* ==================================
+   BRAND STORY
+================================== */
+
+.story {
+    position: relative;
+    z-index: 2;
+
+    text-align: center;
+
+    padding: 100px 20px;
+
+    background: #0a0907;
+}
+
+.story h2 {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: clamp(40px, 6vw, 65px);
+
+    font-weight: 400;
+
+    line-height: 1.15;
+
+    margin: 25px 0;
+
+    color: var(--bright-gold);
+}
+
+.story > p:last-child {
+    max-width: 500px;
+
+    margin: auto;
+
+    color: var(--soft-ivory);
+
+    font-size: 12px;
+
+    line-height: 2;
+}
+
+/* ==================================
+   FOOTER
+================================== */
+
+footer {
+    position: relative;
+    z-index: 2;
+
+    padding: 28px 7%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+    flex-wrap: wrap;
+
+    background: var(--black);
+
+    border-top: 1px solid rgba(198, 161, 91, 0.35);
+
+    color: var(--soft-ivory);
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+}
+
+/* ==================================
+   MOBILE RESPONSIVENESS
+================================== */
+
+@media (max-width: 700px) {
+
+    .poster {
+        background-attachment: scroll;
+
+        background-position: 60% center;
+    }
+
+    .top-bar {
+        padding: 25px 20px;
+
+        flex-wrap: wrap;
+    }
+
+    .brand {
+        font-size: 20px;
+
+        letter-spacing: 3px;
+    }
+
+    .top-bar nav {
+        gap: 15px;
+    }
+
+    .top-bar nav a {
+        font-size: 8px;
+    }
+
+    .edition {
+        display: none;
+    }
+
+    .hero {
+        min-height: 690px;
+
+        padding: 75px 25px;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+
+        letter-spacing: 4px;
+    }
+
+    h1 {
+        font-size: clamp(48px, 12vw, 75px);
+    }
+
+    .intro {
+        font-size: 12px;
+    }
+
+    .questions h2 {
+        font-size: 25px;
+    }
+
+    .side-caption {
+        display: none;
+    }
+
+    .collection {
+        padding: 85px 20px;
+    }
+
+    footer {
+        justify-content: center;
+
+        text-align: center;
+
+        line-height: 2;
+    }
+
+}
+
+/* ==================================
+   REDUCED MOTION ACCESSIBILITY
+================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
